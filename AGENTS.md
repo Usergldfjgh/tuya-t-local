@@ -17,12 +17,12 @@ export PATH="$HOME/.local/bin:$PATH"
 - Python files should be checked with `uv run ruff check`, `uv run ruff check --select -I`
 - Python files should be formatted consistently with `uv run ruff format`
 - YAML files for device configuration should be checked with `uv run yamllint`
-- YAML files for device configuration must be located in the custom_components/tuya_local/devices folder
-- Python files implementing the HA integration must be located in custom_components/tuya_local and its subfolders, with unit tests in tests and its subfolders.
-- JSON files for translations are located in the custom_components/tuya_local/translations folder.
-- Icons for translation keys are defined in custom_components/tuya_local/icons.json, and use icons from the material design icons at https://pictogrammers.com/library/mdi/
-- Where possible, new devices should use existing translation_keys which are present in custom_components/tuya_local/translations/*.json and custom/components/tuya_local/icons.json
-- if new translation_keys are added, they should be generic, not device specific, and translations in the appropriate language should be added to all files in custom_components/tuya_local/translations and relevant icons to custom_components/tuya_local/icons.json. It is best to submit additional translations as a separate PR request from new device submissions, as they can involve a lot of rework to existing configs.
+- YAML files for device configuration must be located in the custom_components/tuya_t_local/devices folder
+- Python files implementing the HA integration must be located in custom_components/tuya_t_local and its subfolders, with unit tests in tests and its subfolders.
+- JSON files for translations are located in the custom_components/tuya_t_local/translations folder.
+- Icons for translation keys are defined in custom_components/tuya_t_local/icons.json, and use icons from the material design icons at https://pictogrammers.com/library/mdi/
+- Where possible, new devices should use existing translation_keys which are present in custom_components/tuya_t_local/translations/*.json and custom/components/tuya_t_local/icons.json
+- if new translation_keys are added, they should be generic, not device specific, and translations in the appropriate language should be added to all files in custom_components/tuya_t_local/translations and relevant icons to custom_components/tuya_t_local/icons.json. It is best to submit additional translations as a separate PR request from new device submissions, as they can involve a lot of rework to existing configs.
 - Device and entity names should follow the Home Assistant naming guidelines. Only the first word should be capitalised.
 - Try to keep device and entity names concise.
 - Top level names should be unbranded and without redundant words like "Smart" or "WiFi".
@@ -37,8 +37,8 @@ export PATH="$HOME/.local/bin:$PATH"
 
 ## Rules for making config files
 
-- The configuration file format is defined in `custom_components/tuya_local/devices/device_config_schema.json` and documented in `custom_components/tuya_local/devices/README.md`.
-- Likely a device with the same functionality already exists. Search the `custom_components/tuya_local/devices` folder for a device with the same set of functions. `uv run best_match '${LOCAL_LOG}'` can be helpful for finding the closest match.
+- The configuration file format is defined in `custom_components/tuya_t_local/devices/device_config_schema.json` and documented in `custom_components/tuya_t_local/devices/README.md`.
+- Likely a device with the same functionality already exists. Search the `custom_components/tuya_t_local/devices` folder for a device with the same set of functions. `uv run best_match '${LOCAL_LOG}'` can be helpful for finding the closest match.
 - If a device config matches perfectly except for the product details, then an entry can be made under the products section of that config for the user's device instead of creating a new config file.
 - If a device config is found that is close, but not perfectly matching, it can be used as a template for a new config. If multiple files are close matches, the most recently added one is likely to be the best quality template to follow.
 - To create a unique but concise filename, the format `${BRAND}_${MODEL}_${TYPE}.yaml` is used, where ${BRAND} is the brand as ASCII lower case letters and numbers with spaces and punctuation removed, ${MODEL} is the model name or number as ASCII lower case letters and numbers with spaces and punctuation removed, and ${TYPE} is the type of device as lower case ASCII letters with spaces and punctuation removed. If model is unknown, then `${BRAND}_${TYPE}` can be used.
@@ -80,4 +80,4 @@ export PATH="$HOME/.local/bin:$PATH"
 ## PR instructions
 
 - Please separate 
-- Always run `uv run ruff check .`, `uv run ruff check --select -I .`, `uv run ruff format --check .` and `uv run yamllint custom_components/tuya_local/devices` before committing
+- Always run `uv run ruff check .`, `uv run ruff check --select -I .`, `uv run ruff format --check .` and `uv run yamllint custom_components/tuya_t_local/devices` before committing

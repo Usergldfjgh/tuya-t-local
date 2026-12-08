@@ -5,8 +5,8 @@ from time import time
 import pytest
 from homeassistant.core import CoreState
 
-from custom_components.tuya_local.const import CONF_DEVICE_ID, DOMAIN
-from custom_components.tuya_local.device import TuyaLocalDevice, async_delete_device
+from custom_components.tuya_t_local.const import CONF_DEVICE_ID, DOMAIN
+from custom_components.tuya_t_local.device import TuyaLocalDevice, async_delete_device
 
 from .const import EUROM_600_HEATER_PAYLOAD
 
@@ -22,7 +22,7 @@ def mock_api(mocker):
 def patched_hass(hass, mocker):
     hass.is_running = True
     hass.is_stopping = False
-    hass.data = {"tuya_local": {}}
+    hass.data = {"tuya_t_local": {}}
 
     async def job(func, *args):
         print(f"{args}")
@@ -79,7 +79,7 @@ def test_subdevice_unique_id_is_scoped_by_gateway(patched_hass, mock_api):
 def test_device_info(subject, mock_api):
     """Returns generic info plus the unique ID for categorisation."""
     assert subject.device_info == {
-        "identifiers": {("tuya_local", mock_api().id)},
+        "identifiers": {("tuya_t_local", mock_api().id)},
         "name": "Some name",
         "manufacturer": "Tuya",
     }

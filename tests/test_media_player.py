@@ -6,13 +6,13 @@ import pytest
 from homeassistant.components.media_player import MediaPlayerState
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.tuya_local.const import (
+from custom_components.tuya_t_local.const import (
     CONF_DEVICE_ID,
     CONF_PROTOCOL_VERSION,
     CONF_TYPE,
     DOMAIN,
 )
-from custom_components.tuya_local.media_player import (
+from custom_components.tuya_t_local.media_player import (
     TuyaLocalMediaPlayer,
     async_setup_entry,
 )

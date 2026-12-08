@@ -7,19 +7,19 @@ from homeassistant.components.diagnostics import REDACTED
 from homeassistant.const import CONF_HOST
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.tuya_local.const import (
+from custom_components.tuya_t_local.const import (
     CONF_DEVICE_ID,
     CONF_LOCAL_KEY,
     CONF_PROTOCOL_VERSION,
     CONF_TYPE,
     DOMAIN,
 )
-from custom_components.tuya_local.diagnostics import (
+from custom_components.tuya_t_local.diagnostics import (
     async_get_config_entry_diagnostics,
     async_get_device_diagnostics,
     redact_entity,
 )
-from custom_components.tuya_local.helpers.device_config import TuyaEntityConfig
+from custom_components.tuya_t_local.helpers.device_config import TuyaEntityConfig
 
 
 @pytest.mark.asyncio

@@ -2,7 +2,7 @@
 
 import sys
 
-from custom_components.tuya_local.helpers.device_config import possible_matches
+from custom_components.tuya_t_local.helpers.device_config import possible_matches
 
 from .common_funcs import load_config, make_sample_dps
 

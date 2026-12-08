@@ -5,11 +5,11 @@ from unittest.mock import AsyncMock, Mock
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.tuya_local.alarm_control_panel import (
+from custom_components.tuya_t_local.alarm_control_panel import (
     TuyaLocalAlarmControlPanel,
     async_setup_entry,
 )
-from custom_components.tuya_local.const import (
+from custom_components.tuya_t_local.const import (
     CONF_DEVICE_ID,
     CONF_PROTOCOL_VERSION,
     CONF_TYPE,

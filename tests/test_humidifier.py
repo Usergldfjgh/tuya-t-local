@@ -5,13 +5,13 @@ from unittest.mock import MagicMock, Mock
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.tuya_local.const import (
+from custom_components.tuya_t_local.const import (
     CONF_DEVICE_ID,
     CONF_PROTOCOL_VERSION,
     CONF_TYPE,
     DOMAIN,
 )
-from custom_components.tuya_local.humidifier import (
+from custom_components.tuya_t_local.humidifier import (
     TuyaLocalHumidifier,
     async_setup_entry,
 )
