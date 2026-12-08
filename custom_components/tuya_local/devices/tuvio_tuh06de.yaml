@@ -1,0 +1,150 @@
+name: Humidifier
+products:
+  - id: o3l5ckvyuu9eei44
+    manufacturer: Tuvio
+    model: TUH06DE
+
+entities:
+  - entity: humidifier
+    class: humidifier
+    icon: mdi:air-humidifier
+    dps:
+      - id: 1
+        name: switch
+        type: boolean
+      - id: 13
+        name: humidity
+        type: integer
+        range:
+          min: 30
+          max: 80
+        unit: "%"
+#        mapping:
+#          - constraint: mode
+#            conditions:
+#              - dps_val: true
+#                invalid: false
+#              - dps_val: false
+#                invalid: true
+      - id: 14
+        name: current_humidity
+        type: integer
+        unit: "%"
+
+      - id: 24
+        name: mode
+        type: string
+        mapping:
+          - dps_val: "CANCLE"
+            value: "Cancle"
+          - dps_val: "AUTO"
+            value: "Auto"
+          - dps_val: "HEAT"
+            value: "Heat"
+          - dps_val: "SLEEPING"
+            value: "Sleeping"
+
+
+
+
+
+  - entity: switch
+    name: Volume-off
+    icon: mdi:volume-off
+    dps:
+      - id: 5
+        name: switch
+        type: boolean
+
+  - entity: select
+    name: Light Mode
+    icon: mdi:lightbulb
+    dps:
+      - id: 6
+        name: option
+        type: string
+        mapping:
+          - dps_val: "cancel"
+            value: "Cancel"
+          - dps_val: "warm"
+            value: "Warm"
+          - dps_val: "nature"
+            value: "Nature"
+          - dps_val: "cold"
+            value: "Cold"
+
+  - entity: switch
+    name: Maintaining humidity
+    icon: mdi:water-percent
+    dps:
+      - id: 8
+        name: switch
+        type: boolean
+
+  - entity: select
+    name: Timer
+    icon: mdi:timer-outline
+    dps:
+      - id: 19
+        name: option
+        type: string
+        mapping:
+          - dps_val: "cancel"
+            value: "Off"
+          - dps_val: "1h"
+            value: "1 Hour"
+          - dps_val: "2h"
+            value: "2 Hours"
+          - dps_val: "3h"
+            value: "3 Hours"
+          - dps_val: "4h"
+            value: "4 Hours"
+          - dps_val: "5h"
+            value: "5 Hours"
+          - dps_val: "6h"
+            value: "6 Hours"
+          - dps_val: "7h"
+            value: "7 Hours"
+          - dps_val: "8h"
+            value: "8 Hours"
+          - dps_val: "9h"
+            value: "9 Hours"
+          - dps_val: "10h"
+            value: "10 Hours"
+          - dps_val: "11h"
+            value: "11 Hours"
+          - dps_val: "12h"
+            value: "12 Hours"
+
+  - entity: select
+    name: Fan speed
+    icon: mdi:fan
+    dps:
+      - id: 23
+        name: option
+        type: string
+        mapping:
+          - dps_val: "level_1"
+            value: "Low"
+          - dps_val: "level_2"
+            value: "Medium"
+          - dps_val: "level_3"
+            value: "High"
+
+
+  - entity: switch
+    name: Ionization
+    icon: mdi:plus-minus-variant
+    dps:
+      - id: 25
+        name: switch
+        type: boolean
+
+  - entity: switch
+    name: Lock
+    icon: mdi:lock
+    dps:
+      - id: 29
+        name: switch
+        type: boolean
+
