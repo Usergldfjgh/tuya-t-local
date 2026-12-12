@@ -50,7 +50,7 @@ entities:
 
   - entity: select
     name: Mode
-    icon: mdi:fan
+    icon: mdi:tune-vertical-variant
     dps:
       - id: 24
         name: mode
