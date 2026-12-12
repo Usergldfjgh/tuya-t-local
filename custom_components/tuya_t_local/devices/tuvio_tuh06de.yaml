@@ -37,6 +37,27 @@ entities:
         mapping:
           - dps_val: "CANCLE"
             value: "Cancle"
+            icon: mdi:cancel
+          - dps_val: "AUTO"
+            value: "Auto"
+            icon: mdi:alpha-a-circle-outline 
+          - dps_val: "HEAT"
+            value: "Heat"
+            icon: mdi:heat-wave
+          - dps_val: "SLEEPING"
+            value: "Sleeping"
+            icon: mdi:power-sleep
+
+  - entity: select
+    name: Mode
+    icon: mdi:fan
+    dps:
+      - id: 24
+        name: mode
+        type: string
+        mapping:
+          - dps_val: "CANCLE"
+            value: "Cancle"
           - dps_val: "AUTO"
             value: "Auto"
           - dps_val: "HEAT"
@@ -46,15 +67,22 @@ entities:
 
 
 
-
-
-  - entity: switch
-    name: Volume-off
-    icon: mdi:volume-off
+  - entity: select
+    name: Fan speed
+    icon: mdi:fan
     dps:
-      - id: 5
-        name: switch
-        type: boolean
+      - id: 23
+        name: option
+        type: string
+        mapping:
+          - dps_val: "level_1"
+            value: "Low"
+          - dps_val: "level_2"
+            value: "Medium"
+          - dps_val: "level_3"
+            value: "High"
+
+
 
   - entity: select
     name: Light Mode
@@ -80,6 +108,35 @@ entities:
       - id: 8
         name: switch
         type: boolean
+
+
+  - entity: switch
+    name: Ionization
+    icon: mdi:plus-minus-variant
+    dps:
+      - id: 25
+        name: switch
+        type: boolean
+
+  - entity: switch
+    name: Lock
+    icon: mdi:lock
+    dps:
+      - id: 29
+        name: switch
+        type: boolean
+
+
+
+  - entity: switch
+    name: Volume-off
+    icon: mdi:volume-off
+    dps:
+      - id: 5
+        name: switch
+        type: boolean
+
+
 
   - entity: select
     name: Timer
@@ -116,35 +173,4 @@ entities:
           - dps_val: "12h"
             value: "12 Hours"
 
-  - entity: select
-    name: Fan speed
-    icon: mdi:fan
-    dps:
-      - id: 23
-        name: option
-        type: string
-        mapping:
-          - dps_val: "level_1"
-            value: "Low"
-          - dps_val: "level_2"
-            value: "Medium"
-          - dps_val: "level_3"
-            value: "High"
-
-
-  - entity: switch
-    name: Ionization
-    icon: mdi:plus-minus-variant
-    dps:
-      - id: 25
-        name: switch
-        type: boolean
-
-  - entity: switch
-    name: Lock
-    icon: mdi:lock
-    dps:
-      - id: 29
-        name: switch
-        type: boolean
 
