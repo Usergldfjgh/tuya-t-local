@@ -15,7 +15,7 @@ entities:
 
       - id: 21
         type: string
-        name: work_mode
+        name: color_mode
         mapping:
           - dps_val: white
             value: color_temp
