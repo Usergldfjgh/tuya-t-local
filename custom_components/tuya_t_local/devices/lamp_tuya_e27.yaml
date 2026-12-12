@@ -49,18 +49,21 @@ entities:
 
       - id: 24
         name: rgbhsv
-        type: json
+        type: hex
         optional: true
         format:
           - name: h
+            bytes: 2
             range:
               min: 0
               max: 360
           - name: s
+            bytes: 2
             range:
               min: 0
               max: 1000
           - name: v
+            bytes: 2
             range:
               min: 0
               max: 1000
