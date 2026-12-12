@@ -393,48 +393,40 @@ class TuyaLocalLight(TuyaLocalEntity, LightEntity):
                     brightness,
                 )
 
-                current = self._unpacked_rgbhsv
-                if current:
-                    ordered = []
-                    idx = 0
-                    for n in fmt["names"]:
-                        if n in rgbhsv:
-                            r = fmt["ranges"][idx]
-                            scale = 1
-                            if n == "s":
-                                scale = r["max"] / 100
-                            elif n == "h":
-                                scale = r["max"] / 360
-                            else:
-                                scale = r["max"] / 255
-                            val = round(rgbhsv[n] * scale)
-                            if val < r["min"]:
-                                _LOGGER.warning(
-                                    "%s/%s: Color data %s=%d constrained to be above %d",
-                                    self._config._device.config,
-                                    self.name or "light",
-                                    n,
-                                    val,
-                                    r["min"],
-                                )
-                                val = r["min"]
+                current = self._unpacked_rgbhsv or {}
+                ordered = []
+                idx = 0
+                for n in fmt["names"]:
+                    if n in rgbhsv:
+                        r = fmt["ranges"][idx]
+                        scale = 1
+                        if n == "s":
+                            scale = r["max"] / 100
+                        elif n == "h":
+                            scale = r["max"] / 360
                         else:
-                            val = current[n]
-                        ordered.append(val)
-                        idx += 1
-                    binary = pack(fmt["format"], *ordered)
-                    encoded = self._rgbhsv_dps.encode_value(binary)
-                    _LOGGER.info(
-                        "%s setting color to %s", self._config.config_id, encoded
-                    )
-                    settings = {
-                        **settings,
-                        **self._rgbhsv_dps.get_values_to_set(
-                            self._device,
-                            encoded,
-                            settings,
-                        ),
-                    }
+                            scale = r["max"] / 255
+                        val = round(rgbhsv[n] * scale)
+                        if val < r["min"]:
+                            val = r["min"]
+                    else:
+                        val = current.get(n, fmt["ranges"][idx]["min"])
+                    ordered.append(val)
+                    idx += 1
+
+                binary = pack(fmt["format"], *ordered)
+                encoded = self._rgbhsv_dps.encode_value(binary)
+                _LOGGER.info(
+                    "%s setting color to %s", self._config.config_id, encoded
+                )
+                settings = {
+                    **settings,
+                    **self._rgbhsv_dps.get_values_to_set(
+                        self._device,
+                        encoded,
+                        settings,
+                    ),
+                }
         elif self._named_color_dps and ATTR_HS_COLOR in params:
             if self.color_mode != ColorMode.HS:
                 color_mode = ColorMode.HS
