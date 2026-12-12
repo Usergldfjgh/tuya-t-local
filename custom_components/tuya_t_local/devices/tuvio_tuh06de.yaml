@@ -53,7 +53,7 @@ entities:
     icon: mdi:tune-vertical-variant
     dps:
       - id: 24
-        name: mode
+        name: option
         type: string
         mapping:
           - dps_val: "CANCLE"
