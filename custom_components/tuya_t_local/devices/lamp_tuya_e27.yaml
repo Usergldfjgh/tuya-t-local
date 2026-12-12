@@ -27,7 +27,7 @@ entities:
             value: Music
 
       - id: 22
-        name: bright_value_v2
+        name: brightness
         type: integer
         optional: true
         range:
@@ -35,7 +35,7 @@ entities:
           max: 1000
 
       - id: 23
-        name: temp_value_v2
+        name: color_temp
         type: integer
         optional: true
         range:
